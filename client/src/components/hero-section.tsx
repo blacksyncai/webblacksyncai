@@ -89,8 +89,10 @@ export function HeroSection() {
     >
       <div className="absolute inset-0 grid-bg opacity-60 dark:opacity-30" />
 
-      {/* Floating 3D orbs — glossy spheres for depth */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {/* Floating 3D orbs — glossy spheres for depth. Hidden below sm: at
+          narrow widths there's no side margin for them to sit outside the
+          centered text column, so they overlap the headline instead. */}
+      <div className="hidden sm:block pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <motion.div
           animate={{ y: [0, -22, 0], rotate: [0, 6, 0] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
@@ -137,7 +139,10 @@ export function HeroSection() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-ping" />
                 <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-primary" />
               </span>
-              Custom AI Voice Agents · 40+ Languages · GPT-5 · Claude · Gemini
+              <span className="whitespace-nowrap">
+                Custom AI Voice Agents · 40+ Languages
+                <span className="hidden sm:inline"> · GPT-5 · Claude · Gemini</span>
+              </span>
             </span>
           </motion.div>
 
@@ -145,7 +150,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 font-display text-[2.75rem] leading-[1.02] sm:text-6xl md:text-7xl font-semibold tracking-[-0.03em] mb-5 text-balance"
+            className="mt-6 font-display text-4xl leading-[1.05] sm:text-6xl md:text-7xl font-semibold tracking-[-0.03em] mb-5 text-balance"
             data-testid="text-hero-headline"
           >
             Human-sounding AI agents
