@@ -74,7 +74,7 @@ export const PLANS: Plan[] = [
     ],
     cta: "Start for Free",
     href: `${APP_URL}/sign-up`,
-    note: "Pay-as-you-go credits — limited to 75 attempts per day.",
+    note: "Still capped at 75 attempts/day, even with pay-as-you-go credits.",
   },
   {
     key: "solo",
