@@ -3,6 +3,7 @@ import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Eyebrow, Reveal } from "@/components/ui/section";
+import { AnimatedStat } from "@/components/ui/animated-stat";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -612,7 +613,9 @@ export default function IndustryPage({ slug, path }: { slug: string; path: strin
                 <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary/10 text-primary mb-4">
                   <o.icon className="w-5 h-5" />
                 </div>
-                <div className="font-display text-4xl md:text-5xl font-semibold tracking-tight text-accent-grad mb-1">{o.value}</div>
+                <div className="font-display text-4xl md:text-5xl font-semibold tracking-tight text-accent-grad mb-1">
+                  <AnimatedStat value={o.value} />
+                </div>
                 <div className="text-sm font-mono uppercase tracking-wide text-muted-foreground">{o.label}</div>
               </motion.div>
             ))}
